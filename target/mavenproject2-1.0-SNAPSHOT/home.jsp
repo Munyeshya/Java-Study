@@ -9,7 +9,7 @@
 </head>
 <body>
 
-  <jsp:include page="/WEB-INF/components/header.jspf" />
+  <%@ include file="/WEB-INF/components/header.jspf" %>
 
   <main class="container hero">
     <section class="hero-card">
@@ -51,7 +51,7 @@
     </section>
   </main>
 
-  <jsp:include page="/WEB-INF/components/footer.jspf" />
+  <%@ include file="/WEB-INF/components/footer.jspf" %>
 
   <script src="<%= request.getContextPath() %>/assets/js/site.js"></script>
 </body>

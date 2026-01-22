@@ -1,4 +1,3 @@
-
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="<%= request.getContextPath() %>/home.jsp" aria-label="GymGear Home">
@@ -9,13 +8,15 @@
       </span>
     </a>
 
-    <nav class="nav" aria-label="Primary">
+    <!-- Desktop only -->
+    <nav class="nav desktop-only" aria-label="Primary">
       <a class="nav-link" href="<%= request.getContextPath() %>/home.jsp">Home</a>
       <a class="nav-link" href="<%= request.getContextPath() %>/shop/index.jsp">Shop</a>
       <a class="nav-link" href="<%= request.getContextPath() %>/contact.jsp">Contact</a>
     </nav>
 
-    <div class="header-actions">
+    <!-- Desktop actions only -->
+    <div class="header-actions desktop-only">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
         <span class="icon" aria-hidden="true">?</span>
       </button>
@@ -24,7 +25,6 @@
 
       <a class="cart-btn" href="<%= request.getContextPath() %>/cart.jsp" aria-label="Cart">
         <span class="cart-icon" aria-hidden="true">
-          <!-- inline svg cart -->
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 6h15l-1.5 9h-12z"></path>
             <path d="M6 6l-2-3H2"></path>
@@ -34,28 +34,48 @@
         </span>
         <span class="cart-badge" id="cartCount">0</span>
       </a>
-
-      <button class="burger" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
+
+    <!-- Mobile only: hamburger -->
+    <button class="burger mobile-only" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 
   <!-- Mobile drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="mobile-panel">
+    <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="mobile-top">
         <div class="mobile-title">Menu</div>
         <button class="icon-btn" id="mobileCloseBtn" type="button" aria-label="Close menu">?</button>
       </div>
 
-      <a class="mobile-link" href="<%= request.getContextPath() %>/home.jsp">Home</a>
-      <a class="mobile-link" href="<%= request.getContextPath() %>/shop/index.jsp">Shop</a>
-      <a class="mobile-link" href="<%= request.getContextPath() %>/contact.jsp">Contact</a>
+      <div class="mobile-section">
+        <a class="mobile-link" href="<%= request.getContextPath() %>/home.jsp">Home</a>
+        <a class="mobile-link" href="<%= request.getContextPath() %>/shop/index.jsp">Shop</a>
+        <a class="mobile-link" href="<%= request.getContextPath() %>/contact.jsp">Contact</a>
+      </div>
+
+      <div class="mobile-section">
+        <button class="mobile-row" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+          <span>Theme</span>
+          <span class="chip" id="themeLabel">Dark</span>
+        </button>
+
+        <a class="mobile-row" href="<%= request.getContextPath() %>/cart.jsp" aria-label="Cart">
+          <span>Cart</span>
+          <span class="chip"><span id="cartCountMobile">0</span></span>
+        </a>
+
+        <a class="mobile-row" href="<%= request.getContextPath() %>/Login.jsp">
+          <span>Login</span>
+          <span class="chip">Account</span>
+        </a>
+      </div>
 
       <div class="mobile-actions">
-        <a class="btn btn-ghost w-full" href="<%= request.getContextPath() %>/Login.jsp">Login</a>
-        <a class="btn w-full" href="<%= request.getContextPath() %>/cart.jsp">View Cart</a>
+        <a class="btn w-full" href="<%= request.getContextPath() %>/shop/index.jsp">Shop Now</a>
+        <a class="btn btn-ghost w-full" href="<%= request.getContextPath() %>/contact.jsp">Contact Us</a>
       </div>
     </div>
   </div>

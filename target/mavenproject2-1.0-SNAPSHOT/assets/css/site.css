@@ -221,7 +221,17 @@ a{ color: inherit; text-decoration: none; }
   background: color-mix(in srgb, var(--bg) 75%, #000 25%);
   border-left: 1px solid var(--border);
   box-shadow: var(--shadow);
+
+  /* smooth slide-in */
+  transform: translateX(12px);
+  opacity: 0;
+  transition: 200ms ease;
 }
+.mobile-drawer.open .mobile-panel{
+  transform: translateX(0);
+  opacity: 1;
+}
+
 .mobile-top{
   display:flex;
   align-items:center;
@@ -229,6 +239,7 @@ a{ color: inherit; text-decoration: none; }
   margin-bottom: 10px;
 }
 .mobile-title{ font-weight: 800; }
+
 .mobile-link{
   display:block;
   padding: 12px 12px;
@@ -237,12 +248,52 @@ a{ color: inherit; text-decoration: none; }
   background: var(--panel);
   margin-top: 10px;
 }
+.mobile-link:hover{ background: var(--panel2); }
+
 .mobile-actions{
   margin-top: 16px;
   display: grid;
   gap: 10px;
 }
 .w-full{ width: 100%; }
+
+/* New: mobile section + rows + chips (for theme/cart/login inside drawer) */
+.mobile-section{
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.mobile-row{
+  width: 100%;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.mobile-row:hover{
+  background: var(--panel2);
+}
+
+.chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel) 70%, transparent 30%);
+}
 
 /* ====== Main sections ====== */
 .hero{
@@ -325,8 +376,20 @@ a{ color: inherit; text-decoration: none; }
 .footer-links a:hover{ color: var(--text); }
 
 /* ====== Responsive ====== */
+
+/* Visibility helpers for the improved header */
+.desktop-only { display: flex; }
+.mobile-only { display: none; }
+
 @media (max-width: 860px){
+  /* If you added desktop-only/mobile-only classes, this makes the header behave:
+     mobile shows only logo + burger, everything else inside drawer */
+  .desktop-only { display: none !important; }
+  .mobile-only { display: inline-flex; }
+
+  /* Backward compatible with older markup */
   .nav{ display:none; }
   .burger{ display:inline-flex; }
+
   .hero-grid{ grid-template-columns: 1fr; }
 }

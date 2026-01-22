@@ -1,4 +1,4 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="<%= request.getContextPath() %>/home.jsp" aria-label="GymGear Home">
@@ -17,7 +17,7 @@
 
     <div class="header-actions">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
-        <span class="icon" aria-hidden="true">☾</span>
+        <span class="icon" aria-hidden="true">?</span>
       </button>
 
       <a class="btn btn-ghost" href="<%= request.getContextPath() %>/Login.jsp">Login</a>
@@ -46,7 +46,7 @@
     <div class="mobile-panel">
       <div class="mobile-top">
         <div class="mobile-title">Menu</div>
-        <button class="icon-btn" id="mobileCloseBtn" type="button" aria-label="Close menu">✕</button>
+        <button class="icon-btn" id="mobileCloseBtn" type="button" aria-label="Close menu">?</button>
       </div>
 
       <a class="mobile-link" href="<%= request.getContextPath() %>/home.jsp">Home</a>

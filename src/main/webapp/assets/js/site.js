@@ -1,186 +1,122 @@
 (function () {
   const root = document.documentElement;
 
-  // ===== Theme init =====
-  const saved = localStorage.getItem("theme");
-  if (saved === "light") root.classList.add("light");
-  if (saved === "dark") root.classList.remove("light");
+  function isLight() {
+    return root.classList.contains("light");
+  }
 
-  if (!saved) {
+  function applyTheme(theme) {
+    if (theme === "light") root.classList.add("light");
+    else root.classList.remove("light");
+    localStorage.setItem("theme", theme);
+    syncThemeUI();
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") {
+      applyTheme(saved);
+      return;
+    }
+
     // default: follow system
     const prefersLight =
       window.matchMedia &&
       window.matchMedia("(prefers-color-scheme: light)").matches;
-    if (prefersLight) root.classList.add("light");
-  }
 
-  function setThemeLabel() {
-    const label = document.getElementById("themeLabel");
-    if (!label) return;
-    label.textContent = root.classList.contains("light") ? "Light" : "Dark";
+    applyTheme(prefersLight ? "light" : "dark");
   }
 
   function toggleTheme() {
-    const isLight = root.classList.toggle("light");
-    localStorage.setItem("theme", isLight ? "light" : "dark");
-    setThemeLabel();
+    applyTheme(isLight() ? "dark" : "light");
   }
 
-  // Desktop toggle button
-  const toggleBtn = document.getElementById("themeToggle");
-  if (toggleBtn) toggleBtn.addEventListener("click", toggleTheme);
+  function syncThemeUI() {
+    // Update label inside drawer
+    const label = document.getElementById("themeLabel");
+    if (label) label.textContent = isLight() ? "Light" : "Dark";
 
-  // Mobile toggle button (inside drawer)
-  const toggleBtnMobile = document.getElementById("themeToggleMobile");
-  if (toggleBtnMobile) toggleBtnMobile.addEventListener("click", toggleTheme);
+    // Update desktop button icon
+    const iconDesktop = document.querySelector("#themeToggle .icon");
+    if (iconDesktop) iconDesktop.textContent = isLight() ? "☀" : "☾";
+  }
 
-  setThemeLabel();
-
-  // ===== Mobile drawer =====
-  const drawer = document.getElementById("mobileDrawer");
-  const openBtn = document.getElementById("mobileMenuBtn");
-  const closeBtn = document.getElementById("mobileCloseBtn");
+  // ===== Drawer =====
+  const drawer = () => document.getElementById("mobileDrawer");
+  const openBtn = () => document.getElementById("mobileMenuBtn");
+  const closeBtn = () => document.getElementById("mobileCloseBtn");
 
   function openDrawer() {
-    if (!drawer) return;
-    drawer.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
-    if (openBtn) openBtn.setAttribute("aria-expanded", "true");
+    const d = drawer();
+    const b = openBtn();
+    if (!d) return;
+
+    d.classList.add("open");
+    d.setAttribute("aria-hidden", "false");
+    if (b) b.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
   }
 
   function closeDrawer() {
-    if (!drawer) return;
-    drawer.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
-    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    const d = drawer();
+    const b = openBtn();
+    if (!d) return;
+
+    d.classList.remove("open");
+    d.setAttribute("aria-hidden", "true");
+    if (b) b.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
   }
 
-  if (openBtn) openBtn.addEventListener("click", openDrawer);
-  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  // ===== Cart badge placeholder =====
+  function syncCartCount() {
+    const count = Number(localStorage.getItem("cartCount") || "0");
 
-  // Close when clicking outside the panel
-  if (drawer) {
-    drawer.addEventListener("click", (e) => {
-      if (e.target === drawer) closeDrawer();
-    });
+    const cartCount = document.getElementById("cartCount");
+    if (cartCount) cartCount.textContent = count;
 
-    // Close when clicking any link inside the panel
-    const panel = drawer.querySelector(".mobile-panel");
-    if (panel) {
-      panel.querySelectorAll("a").forEach((a) => {
+    const cartCountMobile = document.getElementById("cartCountMobile");
+    if (cartCountMobile) cartCountMobile.textContent = count;
+  }
+
+  // ===== Init after DOM is ready =====
+  document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+
+    // Desktop theme button
+    const btnDesktop = document.getElementById("themeToggle");
+    if (btnDesktop) btnDesktop.addEventListener("click", toggleTheme);
+
+    // Mobile theme button (inside drawer)
+    const btnMobile = document.getElementById("themeToggleMobile");
+    if (btnMobile) btnMobile.addEventListener("click", toggleTheme);
+
+    syncThemeUI();
+    syncCartCount();
+
+    // Drawer buttons
+    const btnOpen = openBtn();
+    if (btnOpen) btnOpen.addEventListener("click", openDrawer);
+
+    const btnClose = closeBtn();
+    if (btnClose) btnClose.addEventListener("click", closeDrawer);
+
+    const d = drawer();
+    if (d) {
+      // Click outside panel closes (full-screen overlay)
+      d.addEventListener("click", (e) => {
+        if (e.target === d) closeDrawer();
+      });
+
+      // Any link click closes
+      d.querySelectorAll("a").forEach((a) => {
         a.addEventListener("click", closeDrawer);
       });
     }
-  }
 
-  // Close on ESC
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer && drawer.classList.contains("open")) {
-      closeDrawer();
-    }
-  });
-
-  // ===== Cart badge (placeholder until session/db) =====
-  const count = Number(localStorage.getItem("cartCount") || "0");
-
-  const cartCount = document.getElementById("cartCount");
-  if (cartCount) cartCount.textContent = count;
-
-  const cartCountMobile = document.getElementById("cartCountMobile");
-  if (cartCountMobile) cartCountMobile.textContent = count;
-})();
-(function () {
-  const root = document.documentElement;
-
-  // ===== Theme init =====
-  const saved = localStorage.getItem("theme");
-  if (saved === "light") root.classList.add("light");
-  if (saved === "dark") root.classList.remove("light");
-
-  if (!saved) {
-    // default: follow system
-    const prefersLight =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: light)").matches;
-    if (prefersLight) root.classList.add("light");
-  }
-
-  function setThemeLabel() {
-    const label = document.getElementById("themeLabel");
-    if (!label) return;
-    label.textContent = root.classList.contains("light") ? "Light" : "Dark";
-  }
-
-  function toggleTheme() {
-    const isLight = root.classList.toggle("light");
-    localStorage.setItem("theme", isLight ? "light" : "dark");
-    setThemeLabel();
-  }
-
-  // Desktop toggle button
-  const toggleBtn = document.getElementById("themeToggle");
-  if (toggleBtn) toggleBtn.addEventListener("click", toggleTheme);
-
-  // Mobile toggle button (inside drawer)
-  const toggleBtnMobile = document.getElementById("themeToggleMobile");
-  if (toggleBtnMobile) toggleBtnMobile.addEventListener("click", toggleTheme);
-
-  setThemeLabel();
-
-  // ===== Mobile drawer =====
-  const drawer = document.getElementById("mobileDrawer");
-  const openBtn = document.getElementById("mobileMenuBtn");
-  const closeBtn = document.getElementById("mobileCloseBtn");
-
-  function openDrawer() {
-    if (!drawer) return;
-    drawer.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
-    if (openBtn) openBtn.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeDrawer() {
-    if (!drawer) return;
-    drawer.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
-    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-  }
-
-  if (openBtn) openBtn.addEventListener("click", openDrawer);
-  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
-
-  // Close when clicking outside the panel
-  if (drawer) {
-    drawer.addEventListener("click", (e) => {
-      if (e.target === drawer) closeDrawer();
+    // ESC closes
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
     });
-
-    // Close when clicking any link inside the panel
-    const panel = drawer.querySelector(".mobile-panel");
-    if (panel) {
-      panel.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", closeDrawer);
-      });
-    }
-  }
-
-  // Close on ESC
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer && drawer.classList.contains("open")) {
-      closeDrawer();
-    }
   });
-
-  // ===== Cart badge (placeholder until session/db) =====
-  const count = Number(localStorage.getItem("cartCount") || "0");
-
-  const cartCount = document.getElementById("cartCount");
-  if (cartCount) cartCount.textContent = count;
-
-  const cartCountMobile = document.getElementById("cartCountMobile");
-  if (cartCountMobile) cartCountMobile.textContent = count;
 })();

@@ -11,6 +11,14 @@
   --brand2: #00d4ff;
   --radius: 18px;
   --container: 1120px;
+
+  /* Drawer theme variables (dark) */
+  --drawer-bg: #000000;
+  --drawer-surface: rgba(255,255,255,0.06);
+  --drawer-surface-hover: rgba(255,255,255,0.10);
+  --drawer-border: rgba(255,255,255,0.16);
+  --drawer-text: rgba(255,255,255,0.94);
+  --drawer-muted: rgba(255,255,255,0.75);
 }
 
 html.light{
@@ -21,6 +29,14 @@ html.light{
   --muted: rgba(10,12,16,0.65);
   --border: rgba(10,12,16,0.10);
   --shadow: 0 20px 60px rgba(16,24,40,0.12);
+
+  /* Drawer theme variables (light) */
+  --drawer-bg: #ffffff;
+  --drawer-surface: rgba(10,12,16,0.04);
+  --drawer-surface-hover: rgba(10,12,16,0.07);
+  --drawer-border: rgba(10,12,16,0.12);
+  --drawer-text: rgba(10,12,16,0.92);
+  --drawer-muted: rgba(10,12,16,0.70);
 }
 
 /* ====== Base ====== */
@@ -36,7 +52,7 @@ body{
   color: var(--text);
 }
 
-/* subtle noise feel without image */
+/* subtle noise */
 body:before{
   content:"";
   position: fixed; inset: 0;
@@ -211,25 +227,24 @@ a{ color: inherit; text-decoration: none; }
   opacity: 0.95;
 }
 
-/* ====== Mobile drawer (FULL SCREEN BLACK) ====== */
+/* ====== Mobile drawer (FULL SCREEN, THEME-AWARE) ====== */
 .mobile-drawer{
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #000;
+  background: var(--drawer-bg);
   display: none;
 }
 .mobile-drawer.open{ display: block; }
 
-/* Full-screen panel */
 .mobile-panel{
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   padding: 18px;
-  background: #000;
-  color: #fff;
+  background: var(--drawer-bg);
+  color: var(--drawer-text);
   transform: translateX(12px);
   opacity: 0;
   transition: 200ms ease;
@@ -239,7 +254,6 @@ a{ color: inherit; text-decoration: none; }
   opacity: 1;
 }
 
-/* Drawer UI */
 .mobile-top{
   display:flex;
   align-items:center;
@@ -249,16 +263,23 @@ a{ color: inherit; text-decoration: none; }
 .mobile-title{
   font-weight: 800;
   letter-spacing: 0.2px;
+  color: var(--drawer-text);
 }
 
+/* Close button always visible in both modes */
 .mobile-close{
-  border-color: rgba(255,255,255,0.16);
-  background: rgba(255,255,255,0.06);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid var(--drawer-border) !important;
+  background: var(--drawer-surface) !important;
+  color: var(--drawer-text) !important;
 }
 .mobile-close:hover{
-  background: rgba(255,255,255,0.10);
+  background: var(--drawer-surface-hover) !important;
 }
 
+/* Drawer items */
 .mobile-section{
   margin-top: 12px;
   display: grid;
@@ -274,14 +295,14 @@ a{ color: inherit; text-decoration: none; }
   gap: 12px;
   padding: 14px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.06);
-  color: #fff;
+  border: 1px solid var(--drawer-border);
+  background: var(--drawer-surface);
+  color: var(--drawer-text);
   cursor: pointer;
 }
 .mobile-link:hover,
 .mobile-row:hover{
-  background: rgba(255,255,255,0.10);
+  background: var(--drawer-surface-hover);
 }
 
 .chip{
@@ -292,17 +313,35 @@ a{ color: inherit; text-decoration: none; }
   border-radius: 999px;
   font-size: 12px;
   font-weight: 800;
-  color: rgba(255,255,255,0.85);
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.06);
+  color: var(--drawer-muted);
+  border: 1px solid var(--drawer-border);
+  background: var(--drawer-surface);
 }
 
+/* Drawer buttons always visible */
 .mobile-actions{
   margin-top: 16px;
   display: grid;
   gap: 10px;
 }
 .w-full{ width: 100%; }
+
+/* Ensure the Contact Us / Shop Now buttons never disappear */
+.mobile-actions .btn,
+.mobile-actions .btn-ghost{
+  display: inline-flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.mobile-actions .btn-ghost{
+  color: var(--drawer-text) !important;
+  border: 1px solid var(--drawer-border) !important;
+  background: var(--drawer-surface) !important;
+}
+.mobile-actions .btn-ghost:hover{
+  background: var(--drawer-surface-hover) !important;
+}
 
 /* ====== Main sections ====== */
 .hero{
@@ -345,28 +384,6 @@ a{ color: inherit; text-decoration: none; }
   color: var(--muted);
   max-width: 52ch;
 }
-
-.pills{
-  display:flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.pill{
-  border: 1px solid var(--border);
-  background: var(--panel);
-  padding: 8px 10px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 13px;
-}
-.feature-card{
-  border: 1px solid var(--border);
-  background: var(--panel);
-  border-radius: var(--radius);
-  padding: 16px;
-}
-.feature-card strong{ display:block; margin-bottom: 6px; }
-.feature-card span{ color: var(--muted); font-size: 13px; }
 
 /* ====== Footer ====== */
 .site-footer{

@@ -36,18 +36,28 @@
       </a>
     </div>
 
-    <!-- Mobile only: hamburger -->
+    <!-- Mobile only: hamburger (SVG icon) -->
     <button class="burger mobile-only" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 18h16"></path>
+      </svg>
     </button>
   </div>
 
-  <!-- Mobile drawer -->
+  <!-- Mobile drawer (FULL SCREEN) -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="mobile-top">
         <div class="mobile-title">Menu</div>
-        <button class="icon-btn" id="mobileCloseBtn" type="button" aria-label="Close menu">?</button>
+
+        <button class="icon-btn mobile-close" id="mobileCloseBtn" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12"></path>
+            <path d="M18 6l-12 12"></path>
+          </svg>
+        </button>
       </div>
 
       <div class="mobile-section">
